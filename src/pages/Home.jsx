@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
 import { HiArrowRight, HiChevronDown } from 'react-icons/hi'
-import { FaGithub, FaLinkedin } from 'react-icons/fa'
+import { FaGithub, FaLinkedin, FaPaw } from 'react-icons/fa'
 import { SiLeetcode } from 'react-icons/si'
 import { personal, projects } from '../data/portfolio'
 
@@ -34,14 +34,11 @@ export default function Home() {
                             </h1>
 
                             <h2 className="text-2xl sm:text-3xl md:text-5xl font-bold text-muted mb-6 leading-tight">
-                                I build things for the web.
+                                Java Full-Stack Developer
                             </h2>
 
                             <p className="text-muted max-w-xl mb-8 leading-relaxed">
-                                {personal.tagline} Currently focused on building production-grade
-                                applications with <span className="text-accent">Spring Boot</span>,{' '}
-                                <span className="text-accent">React</span>, and{' '}
-                                <span className="text-accent">MongoDB</span>.
+                                {personal.tagline} Focused on secure REST APIs, responsive web interfaces and practical software solutions.
                             </p>
 
                             <div className="flex flex-wrap gap-4 mb-10">
@@ -119,7 +116,7 @@ export default function Home() {
                         </Link>
                     </div>
 
-                    <div className="grid md:grid-cols-2 gap-6">
+                    <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
                         {featured.map((p) => (
                             <Link
                                 key={p.id}
@@ -133,6 +130,11 @@ export default function Home() {
                                             alt={p.title}
                                             className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                                         />
+                                    ) : p.id === 'pawbridge' ? (
+                                        <div className="flex h-full w-full flex-col items-center justify-center gap-3 bg-gradient-to-br from-accent/15 via-bg to-accent/5 text-accent">
+                                            <FaPaw className="text-4xl" aria-hidden="true" />
+                                            <span className="text-sm font-semibold tracking-wide">PawBridge</span>
+                                        </div>
                                     ) : (
                                         <span className="text-4xl font-bold text-accent/40">
                                             {p.title.charAt(0)}

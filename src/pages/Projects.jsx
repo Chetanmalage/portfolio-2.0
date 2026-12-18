@@ -1,4 +1,5 @@
 import { FiExternalLink, FiGithub } from 'react-icons/fi'
+import { FaPaw } from 'react-icons/fa'
 import { projects } from '../data/portfolio'
 
 function ProjectCard({ project, featured }) {
@@ -18,6 +19,11 @@ function ProjectCard({ project, featured }) {
                         alt={project.title}
                         className="w-full h-full object-cover"
                     />
+                ) : project.id === 'pawbridge' ? (
+                    <div className="flex flex-col items-center gap-3 text-accent">
+                        <FaPaw className="text-5xl" aria-hidden="true" />
+                        <span className="text-base font-semibold tracking-wide">PawBridge</span>
+                    </div>
                 ) : (
                     <span className="text-3xl font-bold text-accent/60">{project.title.charAt(0)}</span>
                 )}
@@ -77,7 +83,7 @@ export default function Projects() {
                 </div>
 
                 {/* Featured projects */}
-                <div className="grid md:grid-cols-2 gap-6 mb-16">
+                <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 mb-16">
                     {featured.map((p) => (
                         <ProjectCard key={p.id} project={p} featured />
                     ))}
